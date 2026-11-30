@@ -108,7 +108,7 @@ export const perfumes: Perfume[] = [
     tagline: "طاقة جذّابة",
     en: "Clean, soft and elegant — at any hour.",
     scene: "/hero/adrenaline.webp",
-    photo: "/scenes/sunset-arch.webp",
+    photo: "/scenes/adrenaline-gloves.webp",
     gallery: ["/perfumes/photo-adrenaline.webp"],
     theme: { from: "#3f0908", to: "#230404", glow: "#d0682c", ink: "light" },
   },
