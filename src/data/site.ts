@@ -86,7 +86,7 @@ export const perfumes: Perfume[] = [
     tagline: "دفء يلامس الحواس",
     en: "A warm sweetness that lingers in memory.",
     scene: "/hero/velvet-kiss.webp",
-    photo: "/scenes/noir-gold.webp",
+    photo: "/scenes/velvet-bag.webp",
     gallery: ["/perfumes/photo-velvet-kiss.webp", "/scenes/sunset-dome.webp"],
     theme: { from: "#4a0a0c", to: "#2a0405", glow: "#c2361f", ink: "light" },
   },
