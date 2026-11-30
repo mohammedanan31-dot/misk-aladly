@@ -91,7 +91,7 @@ export default async function PerfumePage({ params }: Props) {
               </span>
             </span>
           </h1>
-          <p className="rise mt-6 font-display text-3xl font-bold text-coral" style={{ animationDelay: "0.3s" }}>
+          <p className="rise mt-6 font-naskh text-4xl font-bold text-coral" style={{ animationDelay: "0.3s" }}>
             {kashida(perfume.tagline)}
           </p>
           <p className="rise mt-3 text-xl text-champagne/85" style={{ animationDelay: "0.36s" }}>
@@ -165,7 +165,7 @@ export default async function PerfumePage({ params }: Props) {
             <p className="kicker" style={dark ? { color: "var(--color-wine)" } : undefined}>
               The Story
             </p>
-            <p className="mt-8 font-display text-4xl font-bold leading-[1.5] sm:text-6xl">{perfume.short}</p>
+            <p className="mt-8 font-naskh text-5xl font-bold leading-[1.6] sm:text-7xl">{kashida(perfume.short)}</p>
             <p className={`mt-8 max-w-md text-xl leading-9 ${dark ? "text-ink/75" : "text-champagne/75"}`}>{perfume.description}</p>
             <p className={`mt-6 ${dark ? "text-wine" : "text-gold-soft"}`}>{perfume.mood}</p>
           </div>

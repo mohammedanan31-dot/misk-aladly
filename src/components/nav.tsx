@@ -23,7 +23,9 @@ export function Nav() {
   const home = pathname === "/";
 
   useEffect(() => {
-    const onScroll = () => {
+    let queued = false;
+    const update = () => {
+      queued = false;
       setSolid(scrollY > 30);
       if (!home) return setCurrent("collection");
       let cur = "story";
@@ -34,7 +36,13 @@ export function Nav() {
       if (scrollY < innerHeight * 0.5) cur = "story";
       setCurrent(cur);
     };
-    onScroll();
+    const onScroll = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+    update();
     addEventListener("scroll", onScroll, { passive: true });
     return () => removeEventListener("scroll", onScroll);
   }, [home]);
@@ -54,7 +62,7 @@ export function Nav() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,padding] duration-700 ease-[var(--ease-silk)] ${
-          docked ? "border-b border-transparent px-[3vw] pt-4 sm:pt-6" : "border-b border-[rgba(255,70,60,0.25)] bg-[#1f0303]/85 px-[3vw] backdrop-blur-xl"
+          docked ? "border-b border-transparent px-[3vw] pt-4 sm:pt-6" : "border-b border-[rgba(255,70,60,0.25)] bg-[#1f0303]/95 px-[3vw]"
         }`}
       >
         <nav dir="ltr" className={`mx-auto flex w-full max-w-[1360px] items-center justify-between gap-4 px-5 transition-[height] duration-700 sm:px-10 lg:px-[4%] ${docked ? "h-20 sm:h-24" : "h-16"}`} aria-label="الرئيسية">

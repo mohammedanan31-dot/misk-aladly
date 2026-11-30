@@ -107,7 +107,7 @@ export function Hero() {
               <span className="mt-3 hidden h-px w-20 shrink-0 bg-gradient-to-r from-white/30 to-[#ff5a3c] sm:block" />
               <div>
                 <p className="font-latin text-lg font-light italic leading-snug text-white/95 sm:text-2xl lg:max-w-[17rem]">{p.en}</p>
-                <p className="mt-2 text-base font-medium text-coral" dir="rtl">
+                <p className="mt-2 font-naskh text-xl text-coral sm:text-2xl" dir="rtl">
                   {p.short}
                 </p>
               </div>

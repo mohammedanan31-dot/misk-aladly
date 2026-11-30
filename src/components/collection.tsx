@@ -37,7 +37,7 @@ export function Collection() {
                 id={p.slug}
                 data-ink={p.theme.ink}
                 aria-label={`${p.name} — ${genderLabel[p.gender]}`}
-                className="chapter section-in relative w-[86vw] max-w-[26rem] shrink-0 snap-center overflow-hidden rounded-[1.75rem] border border-[rgba(255,90,60,0.3)] sm:w-[60vw] lg:mx-auto lg:mb-8 lg:w-[94vw] lg:max-w-[1360px] lg:scroll-mt-20 lg:rounded-[2rem]"
+                className="chapter relative w-[86vw] max-w-[26rem] shrink-0 snap-center overflow-hidden rounded-[1.75rem] border border-[rgba(255,90,60,0.3)] sm:w-[60vw] lg:mx-auto lg:mb-8 lg:w-[94vw] lg:max-w-[1360px] lg:scroll-mt-20 lg:rounded-[2rem]"
                 style={{ background: `radial-gradient(55% 60% at ${flip ? "28%" : "72%"} 45%, ${p.theme.glow}55, transparent 70%), linear-gradient(160deg, ${p.theme.from}, ${p.theme.to})` }}
               >
                 <div className="mx-auto grid max-w-7xl items-center lg:min-h-[80svh] lg:grid-cols-2 lg:gap-20 lg:px-10 lg:py-24">
@@ -62,7 +62,7 @@ export function Collection() {
                         <span className="font-extrabold">{p.nameParts[0]}</span>
                         <em className="font-extralight italic text-[#ffd2bd]">{p.nameParts[1]}</em>
                       </h3>
-                      <p className="mt-5 font-display text-2xl font-bold text-coral sm:text-3xl">{kashida(p.tagline)}</p>
+                      <p className="mt-5 font-naskh text-3xl font-bold text-coral sm:text-4xl">{kashida(p.tagline)}</p>
                       <div className="my-6 h-px w-24 bg-gradient-to-l from-transparent to-[#ff5a3c]" />
                       <p className="text-lg leading-8 opacity-85 lg:max-w-md lg:text-xl lg:leading-9">{p.description}</p>
 

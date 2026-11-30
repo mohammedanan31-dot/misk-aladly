@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 
 /**
  * One motion layer for the whole site:
- *  - Lenis smooth scrolling (desktop pointers only, never with reduced motion)
  *  - `.reveal`, `.mask-reveal`, `.gold-line` get `.is-visible` as they enter the viewport
  *  - `[data-depth]` layers drift against the pointer (hero parallax)
  *  - `.magnetic` buttons lean toward the pointer
@@ -20,27 +19,8 @@ export function Motion() {
     const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (reduce) return;
 
-    let raf = 0;
-    let stop = false;
-    let lenis: { raf: (t: number) => void; stop: () => void; start: () => void; destroy: () => void } | null = null;
-    let mo: MutationObserver | null = null;
-    if (fine) {
-      import("lenis").then(({ default: Lenis }) => {
-        if (stop) return;
-        const l = new Lenis({ lerp: 0.09, wheelMultiplier: 0.9, anchors: { offset: -70 } });
-        lenis = l;
-        const loop = (t: number) => {
-          l.raf(t);
-          raf = requestAnimationFrame(loop);
-        };
-        raf = requestAnimationFrame(loop);
-        // pause page scrolling while the bag drawer is open
-        mo = new MutationObserver(() => (document.documentElement.classList.contains("bag-open") ? l.stop() : l.start()));
-        mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-      });
-    }
-
-    if (!fine) return () => void (stop = true);
+    // native scrolling everywhere: smooth-scroll libraries made the page feel heavy
+    if (!fine) return;
 
     let px = 0, py = 0, pending = false;
     let magnet: HTMLElement | null = null;
@@ -96,10 +76,6 @@ export function Motion() {
     addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerleave", onLeave);
     return () => {
-      stop = true;
-      cancelAnimationFrame(raf);
-      mo?.disconnect();
-      lenis?.destroy();
       removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
     };

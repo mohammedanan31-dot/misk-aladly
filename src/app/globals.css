@@ -22,6 +22,7 @@
   --font-sans: var(--font-text), "Segoe UI", sans-serif;
   --font-display: var(--font-text), "Segoe UI", sans-serif;
   --font-latin: var(--font-cormorant), "Helvetica Neue", sans-serif;
+  --font-naskh: var(--font-amiri), "Amiri", serif;
 
   --ease-silk: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -31,16 +32,6 @@ html {
   background: var(--color-espresso);
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-}
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-stopped {
-  overflow: clip;
 }
 html.bag-open {
   overflow: hidden;
@@ -243,9 +234,7 @@ body::after {
   .btn-ghost:active {
     transform: scale(0.97);
   }
-  .magnetic {
-    will-change: transform;
-  }
+
 
   /* Animated underline for text links */
   .link-line {
@@ -374,9 +363,7 @@ body::after {
     background: linear-gradient(160deg, rgba(90, 10, 10, 0.55), rgba(25, 2, 2, 0.6));
     box-shadow:
       0 40px 90px -40px rgba(0, 0, 0, 0.9),
-      inset 0 1px 0 rgba(255, 180, 150, 0.12),
-      inset 0 0 60px rgba(255, 60, 30, 0.05);
-    backdrop-filter: blur(6px);
+      inset 0 1px 0 rgba(255, 180, 150, 0.12);
   }
   .frame {
     position: relative;
@@ -428,8 +415,6 @@ body::after {
       repeating-linear-gradient(115deg, rgba(255, 170, 100, 0) 0 22px, rgba(255, 170, 100, 0.09) 22px 34px);
     -webkit-mask-image: radial-gradient(50% 55% at 75% 30%, #000, transparent 75%);
     mask-image: radial-gradient(50% 55% at 75% 30%, #000, transparent 75%);
-    filter: blur(6px);
-    animation: light-drift 14s ease-in-out infinite alternate;
     pointer-events: none;
   }
   @keyframes light-drift {
@@ -546,11 +531,9 @@ body::after {
      ========================================================================== */
   .reveal {
     opacity: 0;
-    filter: blur(8px);
     transform: translateY(56px);
     transition:
       opacity 1.2s var(--ease-out-expo),
-      filter 1.2s var(--ease-out-expo),
       transform 1.3s var(--ease-out-expo);
   }
   .reveal-left { transform: translateX(-70px); }
@@ -558,7 +541,6 @@ body::after {
   .reveal-scale { transform: scale(0.88); }
   .reveal.is-visible {
     opacity: 1;
-    filter: none;
     transform: none;
   }
 
@@ -572,14 +554,12 @@ body::after {
     clip-path: inset(0 0 0 0 round 1.5rem);
   }
   .mask-reveal img {
-    transform: scale(1.25);
-    filter: brightness(0.4);
-    transition: transform 2.2s var(--ease-out-expo), filter 1.8s var(--ease-out-expo);
+    transform: scale(1.2);
+    transition: transform 2s var(--ease-out-expo);
   }
   .is-visible .mask-reveal img,
   .mask-reveal.is-visible img {
     transform: scale(1);
-    filter: none;
   }
   @media (max-width: 1023px) {
     .showcase-track .mask-reveal { clip-path: none; }
@@ -706,7 +686,7 @@ body::after {
       animation-range: exit 0% exit 100%;
     }
     @keyframes hero-exit {
-      to { transform: scale(0.92) translateY(6%); opacity: 0.35; filter: blur(2px); }
+      to { transform: scale(0.94) translateY(5%); opacity: 0.4; }
     }
     /* sections tilt up slightly as they arrive */
     .section-in {
@@ -801,6 +781,13 @@ body::after {
     opacity: 0.85;
   }
   .text-coral { color: var(--color-coral); }
+  /* classic naskh accent for chosen lines (taglines, quotes, statements) */
+  .font-naskh {
+    font-family: var(--font-naskh);
+    font-weight: 400;
+    line-height: 1.85;
+    letter-spacing: 0;
+  }
   .text-rose { color: var(--color-rose); }
   .text-amber { color: var(--color-amber); }
   .kicker { font-weight: 300; direction: ltr; unicode-bidi: isolate; }
@@ -812,7 +799,6 @@ body::after {
   .tilt {
     transform-style: preserve-3d;
     transition: transform 0.9s var(--ease-out-expo), box-shadow 0.9s var(--ease-out-expo);
-    will-change: transform;
   }
   .tilt::after {
     content: "";

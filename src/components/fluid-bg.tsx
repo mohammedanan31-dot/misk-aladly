@@ -82,7 +82,7 @@ export function FluidBackground() {
 
     // the noise is soft and the canvas is upscaled, so a third of CSS resolution is plenty
     const resize = () => {
-      const s = 0.34;
+      const s = 0.25;
       canvas.width = Math.max(2, Math.round(innerWidth * s));
       canvas.height = Math.max(2, Math.round(innerHeight * s));
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -99,10 +99,15 @@ export function FluidBackground() {
 
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const t0 = performance.now();
-    let raf = 0, lastDraw = 0;
+    let raf = 0, lastDraw = 0, scrolling = 0;
+    // while the page is scrolling, hold the background still so the scroll gets the whole frame budget
+    const onScroll = () => {
+      scrolling = performance.now();
+    };
+    addEventListener("scroll", onScroll, { passive: true });
     const frame = (now: number) => {
       raf = document.hidden ? 0 : requestAnimationFrame(frame);
-      if (now - lastDraw < 33) return; // ~30 fps is plenty for a slow fluid
+      if (now - lastDraw < 42 || now - scrolling < 220) return; // ~24 fps, paused mid-scroll
       lastDraw = now;
       mouse.x += (target.x - mouse.x) * 0.04;
       mouse.y += (target.y - mouse.y) * 0.04;
@@ -121,6 +126,7 @@ export function FluidBackground() {
     return () => {
       cancelAnimationFrame(raf);
       removeEventListener("resize", resize);
+      removeEventListener("scroll", onScroll);
       removeEventListener("pointermove", onMove);
       document.removeEventListener("visibilitychange", onVis);
     };

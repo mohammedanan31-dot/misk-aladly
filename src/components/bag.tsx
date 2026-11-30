@@ -207,7 +207,6 @@ function BagDrawer() {
         aria-modal="true"
         aria-label="حقيبة التسوق"
         tabIndex={-1}
-        data-lenis-prevent
         inert={!open}
         className={`absolute inset-y-0 end-0 flex w-full max-w-md flex-col border-s border-gold/20 bg-espresso shadow-[0_0_80px_rgba(0,0,0,0.6)] outline-none transition-transform duration-700 ease-[var(--ease-silk)] ${
           open ? "translate-x-0" : "-translate-x-full"

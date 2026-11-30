@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans_Arabic, Montserrat } from "next/font/google";
+import { Amiri, IBM_Plex_Sans_Arabic, Montserrat } from "next/font/google";
 import { brand } from "@/data/site";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
@@ -12,6 +12,7 @@ import "./globals.css";
 
 // Clean geometric pairing from the approved design: Montserrat for Latin, IBM Plex Sans Arabic for Arabic.
 const sans = IBM_Plex_Sans_Arabic({ subsets: ["arabic", "latin"], weight: ["300", "400", "500", "600", "700"], variable: "--font-text", display: "swap" });
+const naskh = Amiri({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-amiri", display: "swap" });
 const latin = Montserrat({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"], style: ["normal", "italic"], variable: "--font-cormorant", display: "swap" });
 
 export const metadata: Metadata = {
@@ -37,7 +38,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" className={`${sans.variable} ${latin.variable}`}>
+    <html lang="ar" dir="rtl" className={`${sans.variable} ${latin.variable} ${naskh.variable}`}>
       <body>
         <BagProvider>
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[90] focus:bg-gold focus:px-4 focus:py-2 focus:text-espresso">

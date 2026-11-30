@@ -9,7 +9,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-10 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
         <div>
           <Image src="/brand/logo.webp" alt="مسك العدلي" width={491} height={439} className="logo-3d h-24 w-auto" />
-          <p className="mt-6 max-w-xs leading-8 text-champagne/65">أربعة عطور، ولكل عطر حضوره. اكتشف توقيعك مع مسك العدلي.</p>
+          <p className="mt-6 max-w-xs font-naskh text-xl text-rose">أربعة عطور، ولكل عطر حضوره. اكتشف توقيعك مع مسك العدلي.</p>
         </div>
 
         <nav aria-label="روابط الموقع">

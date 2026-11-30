@@ -79,7 +79,7 @@ export function Gallery({ shots, name }: { shots: Shot[]; name: string }) {
       )}
 
       {viewer && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-night/95 backdrop-blur-md" role="dialog" aria-modal="true" aria-label={`صور ${name}`} data-lenis-prevent onClick={() => setViewer(false)}>
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-night/95 backdrop-blur-md" role="dialog" aria-modal="true" aria-label={`صور ${name}`} onClick={() => setViewer(false)}>
           <div className="relative h-[86svh] w-[92vw] max-w-5xl" onClick={(e) => e.stopPropagation()}>
             <Image src={shot.src} alt={shot.alt} fill sizes="92vw" className="object-contain" />
           </div>

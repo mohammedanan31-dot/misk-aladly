@@ -70,7 +70,7 @@ export function Story() {
         <div>
           <p className="kicker reveal">Our <b>Story</b> · 04</p>
           <h2 id="story-title" className="sr-only">حكايتنا</h2>
-          <p className="mt-8 font-display text-[1.95rem] font-bold leading-[1.75] text-champagne sm:text-5xl sm:leading-[1.65]">
+          <p className="mt-8 font-naskh text-[2.1rem] leading-[1.8] text-champagne sm:text-[3.3rem] sm:leading-[1.75]">
             {manifesto.split(" ").map((w, i) => (
               <span key={i} className="scrub-word">
                 {w}{" "}
@@ -102,7 +102,7 @@ export function Story() {
           <figcaption className="mt-8 flex items-start gap-5">
             <Image src="/brand/logo.webp" alt="" aria-hidden="true" width={491} height={439} className="logo-3d h-16 w-auto shrink-0" />
             <p className="leading-8 text-champagne/75">
-              <span className="block font-display text-xl font-bold text-coral">الطاووس</span>
+              <span className="block font-naskh text-2xl font-bold text-coral">الطاووس</span>
               رمزنا للاعتزاز والرقيّ — يزيّن كل قارورة، ويحمل توقيع مسك العدلي.
             </p>
           </figcaption>
@@ -135,7 +135,7 @@ export function Packaging() {
           <h2 id="pack-title" className="mt-6 font-display text-4xl font-bold leading-[1.45] sm:text-6xl">
             <Words text="الفخامة تبدأ" /> <Words text="قبل أول رشة" wordClass="text-gold" start={2} />
           </h2>
-          <p className="mt-6 max-w-md text-xl leading-9 text-ink/75">كل عطر يصلك في علبته الخمرية الفاخرة بشرائط ذهبية — هدية تليق بمن تحب.</p>
+          <p className="mt-6 max-w-md font-naskh text-2xl text-rose">كل عطر يصلك في علبته الخمرية الفاخرة بشرائط ذهبية — هدية تليق بمن تحب.</p>
           <ul className="mt-8 space-y-3 text-ink/80">
             {["علبة خمرية بشعار الطاووس الذهبي", "شرائط ذهبية جاهزة للإهداء", `توصيل لجميع المحافظات خلال ${shipping.days}`].map((t) => (
               <li key={t} className="group flex items-center gap-4">
@@ -298,7 +298,7 @@ export function FinalCta() {
         <h2 id="final-title" className="font-display text-5xl font-bold leading-[1.4] sm:text-7xl">
           <Words text="اترك أثرًا" /> <Words text="لا يُنسى" wordClass="text-gold" start={2} />
         </h2>
-        <p className="reveal mx-auto mt-6 max-w-md text-xl leading-9 text-champagne/75">محتار بين العطور؟ قلّنا ذوقك، ونرشّح لك الأنسب.</p>
+        <p className="reveal mx-auto mt-6 max-w-md font-naskh text-2xl text-rose sm:text-3xl">محتار بين العطور؟ قلّنا ذوقك، ونرشّح لك الأنسب.</p>
         <div className="reveal mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a href={whatsappLink("مرحبًا مسك العدلي، أحتاج مساعدة في اختيار عطر 🌹")} target="_blank" rel="noopener noreferrer" className="btn-primary magnetic">
             <WhatsAppIcon className="size-5" />
