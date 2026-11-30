@@ -86,8 +86,7 @@ export default async function PerfumePage({ params }: Props) {
           <h1 className="mt-5 font-latin text-[2.6rem] uppercase leading-[0.95] tracking-[0.04em] text-champagne min-[400px]:text-5xl sm:text-7xl xl:text-8xl" dir="ltr" style={{ textAlign: "right" }}>
             <span className="line-mask" style={{ "--i": 0 } as React.CSSProperties}>
               <span>
-                <span className="font-extrabold">{perfume.nameParts[0]}</span>
-                <em className="font-extralight italic text-[#ffd2bd]">{perfume.nameParts[1]}</em>
+                <span className="font-bold text-white">{perfume.name}</span>
               </span>
             </span>
           </h1>
@@ -178,7 +177,7 @@ export default async function PerfumePage({ params }: Props) {
           <Link href={`/perfume/${next.slug}`} className="group flex items-center justify-between border-y border-gold/15 py-8">
             <span className="text-champagne/55">العطر التالي</span>
             <span className="flex items-center gap-6">
-              <span className="font-latin text-3xl uppercase tracking-[0.08em] transition-colors duration-500 group-hover:text-gold-soft sm:text-5xl" dir="ltr">
+              <span className="font-latin text-3xl font-bold uppercase tracking-[0.06em] text-white transition-colors duration-500 group-hover:text-coral sm:text-5xl" dir="ltr">
                 {next.name}
               </span>
               <span className="flex size-12 items-center justify-center border border-gold/30 text-gold transition-transform duration-500 group-hover:-translate-x-2">←</span>
@@ -194,7 +193,7 @@ export default async function PerfumePage({ params }: Props) {
                     <Image src={o.scene} alt={o.name} fill sizes="(min-width:640px) 30vw, 100vw" className="object-cover transition-transform duration-[1400ms] ease-[var(--ease-silk)] group-hover:scale-[1.04]" />
                   </div>
                   <div className="mt-4 flex items-baseline justify-between">
-                    <p className="font-latin text-2xl uppercase tracking-[0.08em]" dir="ltr">
+                    <p className="font-latin text-2xl font-bold uppercase tracking-[0.06em] text-white" dir="ltr">
                       {o.name}
                     </p>
                     <Price value={o.price} className="text-xl" />

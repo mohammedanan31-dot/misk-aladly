@@ -74,7 +74,7 @@ export function FragranceFinder() {
                 </div>
                 <div>
                   <p className="kicker">عطرك هو</p>
-                  <h3 className="mt-3 font-latin text-4xl font-extrabold uppercase tracking-[0.06em] text-white sm:text-5xl" dir="ltr" style={{ textAlign: "right" }}>
+                  <h3 className="mt-3 font-latin text-4xl font-bold uppercase tracking-[0.06em] text-white sm:text-5xl" dir="ltr" style={{ textAlign: "right" }}>
                     {result.perfume.name}
                   </h3>
                   <p className="mt-2 font-medium text-coral">

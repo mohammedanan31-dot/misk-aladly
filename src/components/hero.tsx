@@ -89,11 +89,11 @@ export function Hero() {
           {/* name + line */}
           <div data-depth="-6" className="hero-depth order-1 text-center lg:absolute lg:left-[8%] lg:top-[39%] lg:max-w-[44%] lg:text-left">
             <h1 key={p.slug} className="hero-title font-latin text-[11vw] uppercase leading-[0.95] tracking-[0.01em] text-white sm:text-7xl lg:text-[clamp(2.8rem,4.8vw,5.2rem)]" aria-live="polite">
-              {/* heavy first half, hairline second half */}
+              {/* bold, one colour */}
               {p.nameParts.map((part, w) => {
                 const offset = p.nameParts.slice(0, w).join("").length;
                 return (
-                  <span key={w} className={`inline-block whitespace-pre ${w === 0 ? "font-extrabold" : "font-extralight text-[#ffd2bd]"}`}>
+                  <span key={w} className="inline-block whitespace-pre font-bold">
                     {part.split("").map((c, k) => (
                       <span key={k} className="ch" style={{ "--i": offset + k } as React.CSSProperties}>
                         {c}

@@ -4,7 +4,7 @@ import { contact, faqs, perfumes, points, reviews, shipping, whatsappLink } from
 import { WhatsAppIcon } from "./icons";
 import { LoyaltyProgress } from "./loyalty-progress";
 import { Words } from "./words";
-import { PeacockFan, ShiningLogo } from "./peacock";
+import { ShiningLogo } from "./peacock";
 
 /* ---------- Names rail ---------- */
 export function NamesRail() {
@@ -113,33 +113,65 @@ export function Story() {
   );
 }
 
-/* ---------- The peacock: the tail opens as you arrive ---------- */
+/* ---------- The peacock: our mark, in real gold, photographed up close ---------- */
+const PEACOCK_SHOTS = [
+  { src: "/scenes/bag-emblem.webp", alt: "طاووس مسك العدلي مطبوع بالذهب على علبة الهدايا الخمرية", cap: "مطبوعٌ بالذهب على كل علبة", w: 520, h: 420 },
+  { src: "/scenes/sunset-emblem.webp", alt: "طاووس مسك العدلي محفور على القارورة يلمع تحت ضوء الغروب", cap: "محفورٌ على كل قارورة", w: 440, h: 380 },
+  { src: "/scenes/feather-ornament.webp", alt: "زخرفة ريش الطاووس الذهبية", cap: "ريشه في كل تفصيلة", w: 280, h: 440 },
+];
+
 export function Peacock() {
+  const [main, glass, feather] = PEACOCK_SHOTS;
   return (
-    <section id="peacock" className="relative overflow-hidden bg-night pb-20 pt-24 text-center sm:pb-28 sm:pt-32" aria-labelledby="peacock-title">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_60%_at_50%_85%,rgba(194,22,30,0.4),transparent_70%),radial-gradient(40%_40%_at_50%_95%,rgba(255,150,70,0.18),transparent_70%)]" />
-      <div className="relative mx-auto max-w-3xl px-5">
-        <p className="kicker reveal">The <b>Peacock</b></p>
-        <h2 id="peacock-title" className="mt-6 font-display text-4xl font-bold leading-[1.45] sm:text-6xl">
-          <Words text="الطاووس،" /> <Words text="توقيعنا" wordClass="text-gold" start={1} />
-        </h2>
-      </div>
-
-      <div className="mt-10 flex justify-center">
-      <div className="relative w-[118vw] max-w-[1100px] shrink-0 sm:w-[94vw]">
-        <div className="fan-sway relative" style={{ aspectRatio: "1040 / 520" }}>
-          <PeacockFan className="absolute inset-0 h-full w-full" />
+    <section id="peacock" className="relative overflow-hidden bg-night py-24 sm:py-32" aria-labelledby="peacock-title">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_50%_at_30%_40%,rgba(150,14,20,0.35),transparent_70%)]" />
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-10">
+        <div className="grid items-end gap-6 lg:grid-cols-[1fr_auto]">
+          <div>
+            <p className="kicker reveal">The <b>Peacock</b></p>
+            <h2 id="peacock-title" className="mt-6 font-display text-4xl font-bold leading-[1.45] sm:text-6xl">
+              <Words text="الطاووس،" /> <Words text="توقيعنا" wordClass="text-gold" start={1} />
+            </h2>
+          </div>
+          <p className="reveal max-w-md font-naskh text-2xl text-rose sm:text-3xl">رمزٌ للاعتزاز والرقيّ، يرافق كل عطر من عطور مسك العدلي.</p>
         </div>
-        {/* the peacock itself stands at the root of its tail */}
-        <div className="reveal reveal-scale absolute bottom-0 left-1/2 h-[38%] -translate-x-1/2 translate-y-[38%]" style={{ transitionDelay: "500ms" }}>
-          <ShiningLogo alt="شعار الطاووس — مسك العدلي" className="logo-3d h-full drop-shadow-[0_0_40px_rgba(255,150,80,0.45)]" sizes="420px" />
+
+        <div className="mt-12 grid gap-4 sm:gap-6 lg:grid-cols-12">
+          {/* the emblem, large: gold foil on burgundy */}
+          <figure className="lg:col-span-7">
+            <div className="frame tilt mask-reveal drift relative aspect-[5/4]" data-tilt="5">
+              <Image src={main.src} alt={main.alt} fill sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" />
+              <span className="sheen" aria-hidden="true" />
+            </div>
+            <figcaption className="mt-4 flex items-center gap-3 text-rose">
+              <span className="h-px w-8 bg-[#ff5a3c]" />
+              {main.cap}
+            </figcaption>
+          </figure>
+
+          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:col-span-5 lg:grid-cols-1 lg:grid-rows-[auto_1fr]">
+            <figure>
+              <div className="frame tilt mask-reveal drift relative aspect-[4/3] lg:aspect-[16/10]" data-tilt="8" style={{ transitionDelay: "150ms" }}>
+                <Image src={glass.src} alt={glass.alt} fill sizes="(min-width:1024px) 38vw, 50vw" className="object-cover" />
+                <span className="sheen" aria-hidden="true" />
+              </div>
+              <figcaption className="mt-4 flex items-center gap-3 text-rose">
+                <span className="h-px w-8 bg-[#ff5a3c]" />
+                {glass.cap}
+              </figcaption>
+            </figure>
+            <figure className="flex flex-col">
+              <div className="frame tilt mask-reveal drift relative aspect-[4/3] lg:aspect-auto lg:flex-1" data-tilt="8" style={{ transitionDelay: "300ms" }}>
+                <Image src={feather.src} alt={feather.alt} fill sizes="(min-width:1024px) 38vw, 50vw" className="object-cover object-[50%_40%]" />
+              </div>
+              <figcaption className="mt-4 flex items-center gap-3 text-rose">
+                <span className="h-px w-8 bg-[#ff5a3c]" />
+                {feather.cap}
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </div>
-      </div>
-
-      <p className="reveal relative mx-auto mt-[16%] max-w-xl px-6 font-naskh text-2xl text-rose sm:mt-36 sm:text-3xl">
-        رمزٌ للاعتزاز والرقيّ، يزيّن كل قارورة من قوارير مسك العدلي ويحمل توقيعها.
-      </p>
     </section>
   );
 }

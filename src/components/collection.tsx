@@ -59,8 +59,7 @@ export function Collection() {
                         <span className="font-extralight text-coral">/ 04</span>
                       </p>
                       <h3 className="mt-4 font-latin text-[2.15rem] uppercase leading-none tracking-[0.04em] min-[400px]:text-[2.5rem] sm:text-6xl lg:text-[clamp(3rem,4.6vw,4.8rem)] lg:tracking-[0.04em]" dir="ltr" style={{ textAlign: "right" }}>
-                        <span className="font-extrabold">{p.nameParts[0]}</span>
-                        <em className="font-extralight italic text-[#ffd2bd]">{p.nameParts[1]}</em>
+                        <span className="font-bold text-white">{p.name}</span>
                       </h3>
                       <p className="mt-5 font-naskh text-3xl font-bold text-coral sm:text-4xl">{kashida(p.tagline)}</p>
                       <div className="my-6 h-px w-24 bg-gradient-to-l from-transparent to-[#ff5a3c]" />

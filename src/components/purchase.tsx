@@ -58,7 +58,7 @@ export function Purchase({ perfume }: { perfume: Perfume }) {
       >
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1">
-            <p className="truncate font-latin text-base uppercase tracking-[0.1em]" dir="ltr" style={{ textAlign: "right" }}>
+            <p className="truncate font-latin text-base font-bold uppercase tracking-[0.08em] text-white" dir="ltr" style={{ textAlign: "right" }}>
               {perfume.name}
             </p>
             <Price value={perfume.price} className="text-lg" />

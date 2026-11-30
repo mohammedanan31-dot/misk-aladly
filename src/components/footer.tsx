@@ -29,7 +29,7 @@ export function Footer() {
           <ul className="mt-5 space-y-3">
             {perfumes.map((p) => (
               <li key={p.slug}>
-                <Link href={`/perfume/${p.slug}`} className="link-line font-latin text-lg font-semibold uppercase tracking-[0.1em] text-champagne/80 hover:text-white" dir="ltr">
+                <Link href={`/perfume/${p.slug}`} className="link-line font-latin text-lg font-bold uppercase tracking-[0.1em] text-champagne/80 hover:text-white" dir="ltr">
                   {p.name}
                 </Link>
               </li>
