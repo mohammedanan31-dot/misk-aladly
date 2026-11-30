@@ -130,7 +130,7 @@ export const perfumes: Perfume[] = [
     tagline: "فخامة ملكية",
     en: "A warm presence that turns heads.",
     scene: "/hero/majestic.webp",
-    photo: "/scenes/hands.webp",
+    photo: "/scenes/majestic-desk.webp",
     gallery: ["/perfumes/photo-majestic.webp"],
     theme: { from: "#360606", to: "#1d0303", glow: "#b8471c", ink: "light" },
   },
