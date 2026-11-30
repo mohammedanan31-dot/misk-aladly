@@ -153,7 +153,7 @@ export const perfumes: Perfume[] = [
     tagline: "قوة الحضور",
     en: "A classic freshness that never fades.",
     scene: "/hero/icon.webp",
-    photo: "/scenes/icon-velvet.webp",
+    photo: "/scenes/icon-man.webp",
     gallery: ["/perfumes/photo-icon.webp"],
     theme: { from: "#43100a", to: "#260504", glow: "#d68a3a", ink: "light" },
   },
