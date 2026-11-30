@@ -8,6 +8,7 @@ import { FluidBackground } from "@/components/fluid-bg";
 import { MistCursor } from "@/components/mist-cursor";
 import { BagProvider } from "@/components/bag";
 import { Motion } from "@/components/motion";
+import { Intro, introScript } from "@/components/intro";
 import "./globals.css";
 
 // Clean geometric pairing from the approved design: Montserrat for Latin, IBM Plex Sans Arabic for Arabic.
@@ -38,8 +39,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" className={`${sans.variable} ${latin.variable} ${naskh.variable}`}>
+    <html lang="ar" dir="rtl" suppressHydrationWarning className={`${sans.variable} ${latin.variable} ${naskh.variable}`}>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+        <Intro />
         <BagProvider>
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[90] focus:bg-gold focus:px-4 focus:py-2 focus:text-espresso">
             تخطَّ إلى المحتوى

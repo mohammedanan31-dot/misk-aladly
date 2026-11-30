@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { perfumes, whatsappLink } from "@/data/site";
 import { WhatsAppIcon } from "./icons";
+import { ShiningLogo } from "./peacock";
 import { BagButton } from "./bag";
 
 /** Header from the approved design: spaced wordmark, glowing tabs, round menu button. */
@@ -66,8 +67,11 @@ export function Nav() {
         }`}
       >
         <nav dir="ltr" className={`mx-auto flex w-full max-w-[1360px] items-center justify-between gap-4 px-5 transition-[height] duration-700 sm:px-10 lg:px-[4%] ${docked ? "h-20 sm:h-24" : "h-16"}`} aria-label="الرئيسية">
-          <Link href="/" aria-label="مسك العدلي — الرئيسية" className="font-latin text-sm tracking-[0.42em] text-white sm:text-lg sm:tracking-[0.5em]">
-            <b className="font-bold">MISK</b> <span className="font-extralight">ALADLY</span>
+          <Link href="/" aria-label="مسك العدلي — الرئيسية" className="group flex items-center gap-3 font-latin text-sm tracking-[0.42em] text-white sm:text-lg sm:tracking-[0.5em]">
+            <ShiningLogo alt="" sizes="48px" className={`header-logo logo-3d transition-[height] duration-700 ${solid ? "h-8" : "h-9 sm:h-11"}`} />
+            <span>
+              <b className="font-bold">MISK</b> <span className="font-extralight">ALADLY</span>
+            </span>
           </Link>
 
           <ul className="hidden items-center gap-6 lg:flex">

@@ -4,6 +4,7 @@ import { contact, faqs, perfumes, points, reviews, shipping, whatsappLink } from
 import { WhatsAppIcon } from "./icons";
 import { LoyaltyProgress } from "./loyalty-progress";
 import { Words } from "./words";
+import { PeacockFan, ShiningLogo } from "./peacock";
 
 /* ---------- Names rail ---------- */
 export function NamesRail() {
@@ -108,6 +109,37 @@ export function Story() {
           </figcaption>
         </figure>
       </div>
+    </section>
+  );
+}
+
+/* ---------- The peacock: the tail opens as you arrive ---------- */
+export function Peacock() {
+  return (
+    <section id="peacock" className="relative overflow-hidden bg-night pb-20 pt-24 text-center sm:pb-28 sm:pt-32" aria-labelledby="peacock-title">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_60%_at_50%_85%,rgba(194,22,30,0.4),transparent_70%),radial-gradient(40%_40%_at_50%_95%,rgba(255,150,70,0.18),transparent_70%)]" />
+      <div className="relative mx-auto max-w-3xl px-5">
+        <p className="kicker reveal">The <b>Peacock</b></p>
+        <h2 id="peacock-title" className="mt-6 font-display text-4xl font-bold leading-[1.45] sm:text-6xl">
+          <Words text="الطاووس،" /> <Words text="توقيعنا" wordClass="text-gold" start={1} />
+        </h2>
+      </div>
+
+      <div className="mt-10 flex justify-center">
+      <div className="relative w-[118vw] max-w-[1100px] shrink-0 sm:w-[94vw]">
+        <div className="fan-sway relative" style={{ aspectRatio: "1040 / 520" }}>
+          <PeacockFan className="absolute inset-0 h-full w-full" />
+        </div>
+        {/* the peacock itself stands at the root of its tail */}
+        <div className="reveal reveal-scale absolute bottom-0 left-1/2 h-[38%] -translate-x-1/2 translate-y-[38%]" style={{ transitionDelay: "500ms" }}>
+          <ShiningLogo alt="شعار الطاووس — مسك العدلي" className="logo-3d h-full drop-shadow-[0_0_40px_rgba(255,150,80,0.45)]" sizes="420px" />
+        </div>
+      </div>
+      </div>
+
+      <p className="reveal relative mx-auto mt-[16%] max-w-xl px-6 font-naskh text-2xl text-rose sm:mt-36 sm:text-3xl">
+        رمزٌ للاعتزاز والرقيّ، يزيّن كل قارورة من قوارير مسك العدلي ويحمل توقيعها.
+      </p>
     </section>
   );
 }
@@ -293,7 +325,7 @@ export function FinalCta() {
   return (
     <section id="contact" className="section-in relative isolate mx-auto my-10 w-[94vw] max-w-[1360px] overflow-hidden rounded-[2rem] border border-[rgba(255,90,60,0.35)] bg-burgundy py-28 text-center sm:py-36" aria-labelledby="final-title">
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_50%_100%,rgba(197,164,109,0.22),transparent_70%)]" />
-      <Image src="/brand/logo.webp" alt="" aria-hidden="true" width={491} height={439} className="reveal logo-3d mx-auto h-24 w-auto sm:h-28" />
+      <div className="reveal mx-auto flex justify-center"><ShiningLogo alt="" className="logo-3d h-24 sm:h-28" sizes="140px" /></div>
       <div className="mx-auto mt-10 max-w-3xl px-5">
         <h2 id="final-title" className="font-display text-5xl font-bold leading-[1.4] sm:text-7xl">
           <Words text="اترك أثرًا" /> <Words text="لا يُنسى" wordClass="text-gold" start={2} />

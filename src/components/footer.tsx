@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { contact, perfumes, points, shipping, whatsappLink } from "@/data/site";
+import { ShiningLogo } from "./peacock";
 import { WhatsAppIcon } from "./icons";
 
 export function Footer() {
@@ -8,7 +9,7 @@ export function Footer() {
     <footer className="relative border-t border-gold/15 bg-night">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-10 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
         <div>
-          <Image src="/brand/logo.webp" alt="مسك العدلي" width={491} height={439} className="logo-3d h-24 w-auto" />
+          <ShiningLogo className="logo-3d h-24" sizes="120px" />
           <p className="mt-6 max-w-xs font-naskh text-xl text-rose">أربعة عطور، ولكل عطر حضوره. اكتشف توقيعك مع مسك العدلي.</p>
         </div>
 

@@ -1,7 +1,7 @@
 import { Hero } from "@/components/hero";
 import { Collection } from "@/components/collection";
 import { FragranceFinder } from "@/components/finder";
-import { Experience, Faq, FinalCta, Loyalty, NamesRail, Packaging, Reviews, Story } from "@/components/sections";
+import { Experience, Faq, FinalCta, Loyalty, NamesRail, Packaging, Peacock, Reviews, Story } from "@/components/sections";
 import { brand, contact, perfumes } from "@/data/site";
 
 const SITE = "https://misk-aladly.vercel.app";
@@ -35,6 +35,7 @@ export default function Home() {
       <FragranceFinder />
       <Experience />
       <Story />
+      <Peacock />
       <Packaging />
       <Loyalty />
       <Reviews />
