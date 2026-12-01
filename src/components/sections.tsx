@@ -121,55 +121,36 @@ const PEACOCK_SHOTS = [
 ];
 
 export function Peacock() {
-  const [main, glass, feather] = PEACOCK_SHOTS;
   return (
-    <section id="peacock" className="relative overflow-hidden bg-night py-24 sm:py-32" aria-labelledby="peacock-title">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_50%_at_30%_40%,rgba(150,14,20,0.35),transparent_70%)]" />
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-10">
-        <div className="grid items-end gap-6 lg:grid-cols-[1fr_auto]">
-          <div>
-            <p className="kicker reveal">The <b>Peacock</b></p>
-            <h2 id="peacock-title" className="mt-6 font-display text-4xl font-bold leading-[1.45] sm:text-6xl">
-              <Words text="الطاووس،" /> <Words text="توقيعنا" wordClass="text-gold" start={1} />
-            </h2>
+    <section id="peacock" className="relative overflow-hidden bg-night py-24 sm:py-28" aria-labelledby="peacock-title">
+      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+        {/* the mark itself, large and crisp, in a pool of warm light */}
+        <div className="reveal reveal-scale relative flex justify-center lg:order-2">
+          <div className="pointer-events-none absolute inset-[-10%] rounded-full bg-[radial-gradient(closest-side,rgba(255,150,70,0.22),rgba(180,20,25,0.18)_55%,transparent_75%)]" />
+          <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(80vw,26rem)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[rgba(255,190,120,0.25)]" />
+          <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(92vw,30rem)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[rgba(255,90,60,0.15)]" />
+          <div className="float relative">
+            <ShiningLogo alt="شعار الطاووس — مسك العدلي" className="logo-3d h-[clamp(13rem,30vw,20rem)] drop-shadow-[0_0_50px_rgba(255,160,80,0.35)]" sizes="(min-width:1024px) 360px, 70vw" />
           </div>
-          <p className="reveal max-w-md font-naskh text-2xl text-rose sm:text-3xl">رمزٌ للاعتزاز والرقيّ، يرافق كل عطر من عطور مسك العدلي.</p>
         </div>
 
-        <div className="mt-12 grid gap-4 sm:gap-6 lg:grid-cols-12">
-          {/* the emblem, large: gold foil on burgundy */}
-          <figure className="lg:col-span-7">
-            <div className="frame tilt mask-reveal drift relative aspect-[5/4]" data-tilt="5">
-              <Image src={main.src} alt={main.alt} fill sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" />
-              <span className="sheen" aria-hidden="true" />
-            </div>
-            <figcaption className="mt-4 flex items-center gap-3 text-rose">
-              <span className="h-px w-8 bg-[#ff5a3c]" />
-              {main.cap}
-            </figcaption>
-          </figure>
+        <div className="lg:order-1">
+          <p className="kicker reveal">The <b>Peacock</b></p>
+          <h2 id="peacock-title" className="mt-6 font-display text-4xl font-bold leading-[1.45] sm:text-6xl">
+            <Words text="الطاووس،" /> <Words text="توقيعنا" wordClass="text-gold" start={1} />
+          </h2>
+          <p className="reveal mt-5 max-w-md font-naskh text-2xl text-rose sm:text-3xl">رمزٌ للاعتزاز والرقيّ، يرافق كل عطر من عطور مسك العدلي.</p>
 
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:col-span-5 lg:grid-cols-1 lg:grid-rows-[auto_1fr]">
-            <figure>
-              <div className="frame tilt mask-reveal drift relative aspect-[4/3] lg:aspect-[16/10]" data-tilt="8" style={{ transitionDelay: "150ms" }}>
-                <Image src={glass.src} alt={glass.alt} fill sizes="(min-width:1024px) 38vw, 50vw" className="object-cover" />
-                <span className="sheen" aria-hidden="true" />
-              </div>
-              <figcaption className="mt-4 flex items-center gap-3 text-rose">
-                <span className="h-px w-8 bg-[#ff5a3c]" />
-                {glass.cap}
-              </figcaption>
-            </figure>
-            <figure className="flex flex-col">
-              <div className="frame tilt mask-reveal drift relative aspect-[4/3] lg:aspect-auto lg:flex-1" data-tilt="8" style={{ transitionDelay: "300ms" }}>
-                <Image src={feather.src} alt={feather.alt} fill sizes="(min-width:1024px) 38vw, 50vw" className="object-cover object-[50%_40%]" />
-              </div>
-              <figcaption className="mt-4 flex items-center gap-3 text-rose">
-                <span className="h-px w-8 bg-[#ff5a3c]" />
-                {feather.cap}
-              </figcaption>
-            </figure>
-          </div>
+          <ul className="mt-10 grid grid-cols-3 gap-4 sm:gap-6">
+            {PEACOCK_SHOTS.map((s, i) => (
+              <li key={s.src} className="reveal group text-center" style={{ transitionDelay: `${150 + i * 120}ms` }}>
+                <div className="relative mx-auto aspect-square w-full max-w-[9rem] overflow-hidden rounded-full border border-[rgba(255,190,120,0.45)] shadow-[0_0_30px_-8px_rgba(255,120,60,0.6)] transition-transform duration-700 group-hover:scale-105">
+                  <Image src={s.src} alt={s.alt} fill sizes="144px" className="object-cover" />
+                </div>
+                <p className="mt-3 text-sm leading-6 text-rose sm:text-base">{s.cap}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

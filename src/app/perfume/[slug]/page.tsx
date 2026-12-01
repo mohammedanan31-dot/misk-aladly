@@ -83,7 +83,7 @@ export default async function PerfumePage({ params }: Props) {
           <p className="kicker rise mt-10" style={{ animationDelay: "0.08s" }}>
             {String(i + 1).padStart(2, "0")} · {genderLabel[perfume.gender] === "نسائي" ? "For Her" : "For Him"}
           </p>
-          <h1 className="mt-5 font-latin text-[2.6rem] uppercase leading-[0.95] tracking-[0.04em] text-champagne min-[400px]:text-5xl sm:text-7xl xl:text-8xl" dir="ltr" style={{ textAlign: "right" }}>
+          <h1 className="mt-5 font-latin text-[2.6rem] uppercase leading-[0.95] tracking-[0.02em] text-champagne min-[400px]:text-5xl sm:text-7xl lg:text-[clamp(3rem,4.4vw,4.6rem)]" dir="ltr" style={{ textAlign: "right" }}>
             <span className="line-mask" style={{ "--i": 0 } as React.CSSProperties}>
               <span>
                 <span className="font-bold text-white">{perfume.name}</span>
