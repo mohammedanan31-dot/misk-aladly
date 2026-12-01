@@ -17,7 +17,7 @@ export function FragranceFinder() {
   const result = done ? recommend(answers) : null;
 
   return (
-    <section id="finder" className="section-light section-in relative scroll-mt-20 overflow-hidden py-24 sm:py-32" aria-labelledby="finder-title">
+    <section id="finder" className="section-light relative scroll-mt-20 overflow-hidden py-24 sm:py-32" aria-labelledby="finder-title">
       <div className="mx-auto max-w-6xl px-5 sm:px-10">
         <div className="text-center">
           <p className="kicker"><b>Fragrance</b> Finder</p>

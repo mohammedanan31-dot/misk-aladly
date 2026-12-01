@@ -37,7 +37,7 @@ export function Hero() {
 
   return (
     <section className="relative px-[3vw] pb-10 pt-4 sm:pt-6" aria-roledescription="carousel" aria-label="عطور مسك العدلي">
-      <div className="hero-exit mx-auto w-full max-w-[1360px]">
+      <div className="mx-auto w-full max-w-[1360px]">
       <div
         className="hero-card tilt @container lg:h-[min(92svh,920px)] lg:min-h-[640px]"
         data-tilt="3"

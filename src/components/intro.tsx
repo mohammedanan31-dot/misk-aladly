@@ -23,4 +23,4 @@ export function Intro() {
 }
 
 /** Runs before paint: skip the intro for returning visits in this session and for reduced motion. */
-export const introScript = `try{var d=document.documentElement;if(sessionStorage.getItem('misk-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro-done')}else{sessionStorage.setItem('misk-intro','1');d.classList.add('intro-play');setTimeout(function(){d.classList.add('intro-done')},3200)}}catch(e){document.documentElement.classList.add('intro-done')}`;
+export const introScript = `try{var d=document.documentElement;if(sessionStorage.getItem('misk-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro-done')}else{sessionStorage.setItem('misk-intro','1');d.classList.add('intro-play');setTimeout(function(){d.classList.add('intro-done')},2300)}}catch(e){document.documentElement.classList.add('intro-done')}`;

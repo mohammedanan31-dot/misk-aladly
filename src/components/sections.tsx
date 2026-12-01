@@ -28,7 +28,7 @@ export function NamesRail() {
 /* ---------- 04 · Immersive fragrance experience ---------- */
 export function Experience() {
   return (
-    <section id="experience" className="section-in relative overflow-hidden bg-night py-24 sm:py-32" aria-labelledby="exp-title">
+    <section id="experience" className="relative overflow-hidden bg-night py-24 sm:py-32" aria-labelledby="exp-title">
       <div className="mx-auto max-w-7xl px-5 sm:px-10">
         <div className="max-w-2xl">
           <p className="kicker reveal">The <b>Experience</b> · 03</p>
@@ -37,9 +37,9 @@ export function Experience() {
           </h2>
         </div>
       </div>
-      <div className="tilt relative mx-auto mt-14 w-[94vw] max-w-[1360px] rounded-[2rem]" data-tilt="5">
-      <div className="open-up relative aspect-[16/10] w-full overflow-hidden rounded-[2rem] border border-[rgba(255,90,60,0.3)] sm:aspect-[9/4]">
-        <Image src="/scenes/panorama.webp" alt="قارورة Icon من مسك العدلي على مخمل خمري بين حروف MISK ALADLY الذهبية" fill sizes="100vw" className="parallax object-cover" />
+      <div className="reveal reveal-3d tilt relative mx-auto mt-14 w-[94vw] max-w-[1360px] rounded-[2rem]" data-tilt="5">
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2rem] border border-[rgba(255,90,60,0.3)] sm:aspect-[9/4]">
+        <Image src="/scenes/panorama.webp" alt="قارورة Icon من مسك العدلي على مخمل خمري بين حروف MISK ALADLY الذهبية" fill sizes="(min-width:1400px) 1360px, 94vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-night/30" />
       </div>
       </div>
@@ -65,18 +65,14 @@ const manifesto =
 
 export function Story() {
   return (
-    <section id="story" className="section-in relative scroll-mt-16 overflow-hidden bg-burgundy py-24 sm:py-36" aria-labelledby="story-title">
+    <section id="story" className="relative scroll-mt-16 overflow-hidden bg-burgundy py-24 sm:py-36" aria-labelledby="story-title">
       <Image src="/brand/logo.webp" alt="" aria-hidden="true" width={491} height={439} className="pointer-events-none absolute -left-24 top-10 w-[34rem] max-w-none opacity-[0.05] sm:-left-10" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-10 lg:grid-cols-[1.2fr_1fr] lg:gap-24">
         <div>
           <p className="kicker reveal">Our <b>Story</b> · 04</p>
           <h2 id="story-title" className="sr-only">حكايتنا</h2>
-          <p className="mt-8 font-naskh text-[2.1rem] leading-[1.8] text-champagne sm:text-[3.3rem] sm:leading-[1.75]">
-            {manifesto.split(" ").map((w, i) => (
-              <span key={i} className="scrub-word">
-                {w}{" "}
-              </span>
-            ))}
+          <p className="reveal mt-8 font-naskh text-[2.1rem] leading-[1.8] text-champagne sm:text-[3.3rem] sm:leading-[1.75]">
+            {manifesto}
           </p>
           <div className="gold-line mt-12" />
           <div className="mt-10 grid gap-8 sm:grid-cols-3">
@@ -130,7 +126,7 @@ export function Peacock() {
           <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(80vw,26rem)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[rgba(255,190,120,0.25)]" />
           <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(92vw,30rem)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[rgba(255,90,60,0.15)]" />
           <div className="float relative">
-            <ShiningLogo alt="شعار الطاووس — مسك العدلي" className="logo-3d h-[clamp(13rem,30vw,20rem)] drop-shadow-[0_0_50px_rgba(255,160,80,0.35)]" sizes="(min-width:1024px) 360px, 70vw" />
+            <ShiningLogo alt="شعار الطاووس — مسك العدلي" className="logo-3d h-[clamp(13rem,30vw,20rem)]" sizes="(min-width:1024px) 360px, 70vw" />
           </div>
         </div>
 
@@ -160,7 +156,7 @@ export function Peacock() {
 /* ---------- 06 · Packaging & gifting ---------- */
 export function Packaging() {
   return (
-    <section className="section-light section-in relative overflow-hidden py-24 sm:py-36" aria-labelledby="pack-title">
+    <section className="section-light relative overflow-hidden py-24 sm:py-36" aria-labelledby="pack-title">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-10 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         <div className="lg:order-2">
           <div className="grid grid-cols-[1.4fr_1fr] gap-4 sm:gap-6">
@@ -206,7 +202,7 @@ export function Loyalty() {
     { n: "03", t: "استمتع بالمكافأة", d: `عند ${points.redeem} نقطة تحصل على خصم ${points.discount} جنيه على طلبك القادم.` },
   ];
   return (
-    <section id="loyalty" className="section-in relative scroll-mt-16 overflow-hidden bg-espresso py-24 sm:py-36" aria-labelledby="loyalty-title">
+    <section id="loyalty" className="relative scroll-mt-16 overflow-hidden bg-espresso py-24 sm:py-36" aria-labelledby="loyalty-title">
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 sm:px-10 lg:grid-cols-2 lg:gap-24">
         <div className="reveal">
           <p className="kicker">Misk <b>Points</b> · 06</p>
@@ -302,7 +298,7 @@ export function Reviews() {
 /* ---------- 09 · FAQ ---------- */
 export function Faq() {
   return (
-    <section id="faq" className="section-light section-in scroll-mt-16 py-24 sm:py-32" aria-labelledby="faq-title">
+    <section id="faq" className="section-light scroll-mt-16 py-24 sm:py-32" aria-labelledby="faq-title">
       <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-10 lg:grid-cols-[1fr_1.4fr]">
         <div className="reveal reveal-scale">
           <p className="kicker"><b>Questions</b> · 07</p>
@@ -336,7 +332,7 @@ export function Faq() {
 /* ---------- 10 · Final call ---------- */
 export function FinalCta() {
   return (
-    <section id="contact" className="section-in relative isolate mx-auto my-10 w-[94vw] max-w-[1360px] overflow-hidden rounded-[2rem] border border-[rgba(255,90,60,0.35)] bg-burgundy py-28 text-center sm:py-36" aria-labelledby="final-title">
+    <section id="contact" className="relative isolate mx-auto my-10 w-[94vw] max-w-[1360px] overflow-hidden rounded-[2rem] border border-[rgba(255,90,60,0.35)] bg-burgundy py-28 text-center sm:py-36" aria-labelledby="final-title">
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_50%_100%,rgba(197,164,109,0.22),transparent_70%)]" />
       <div className="reveal mx-auto flex justify-center"><ShiningLogo alt="" className="logo-3d h-24 sm:h-28" sizes="140px" /></div>
       <div className="mx-auto mt-10 max-w-3xl px-5">
