@@ -39,7 +39,7 @@ export function Hero() {
     <section className="relative px-[3vw] pb-10 pt-4 sm:pt-6" aria-roledescription="carousel" aria-label="عطور مسك العدلي">
       <div className="hero-exit mx-auto w-full max-w-[1360px]">
       <div
-        className="hero-card tilt lg:h-[min(92svh,920px)] lg:min-h-[640px]"
+        className="hero-card tilt @container lg:h-[min(92svh,920px)] lg:min-h-[640px]"
         data-tilt="3"
         data-tilt-scale="1"
         dir="ltr"
@@ -88,7 +88,7 @@ export function Hero() {
 
           {/* name + line */}
           <div data-depth="-6" className="hero-depth order-1 text-center lg:absolute lg:left-[8%] lg:top-[39%] lg:max-w-[44%] lg:text-left">
-            <h1 key={p.slug} className="hero-title font-latin text-[11vw] uppercase leading-[0.95] tracking-[0.01em] text-white sm:text-7xl lg:text-[clamp(2.8rem,4.8vw,5.2rem)]" aria-live="polite">
+            <h1 key={p.slug} className="hero-title font-latin text-[11vw] uppercase leading-[0.95] tracking-[0.01em] text-white sm:text-7xl lg:text-[clamp(2.2rem,4.2cqw,4.4rem)]" aria-live="polite">
               {/* bold, one colour */}
               {p.nameParts.map((part, w) => {
                 const offset = p.nameParts.slice(0, w).join("").length;
