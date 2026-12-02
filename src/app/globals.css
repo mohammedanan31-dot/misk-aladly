@@ -19,8 +19,10 @@
   --color-ivory: #fff8f3;
   --color-ink: #fff4ec;
 
-  --font-sans: var(--font-text), "Segoe UI", sans-serif;
-  --font-display: var(--font-text), "Segoe UI", sans-serif;
+  /* Bricolage first: it has no Arabic glyphs, so every Latin letter and figure on the site
+     takes Bricolage and Arabic falls through to IBM Plex Sans Arabic */
+  --font-sans: var(--font-cormorant), var(--font-text), "Segoe UI", sans-serif;
+  --font-display: var(--font-cormorant), var(--font-text), "Segoe UI", sans-serif;
   --font-latin: var(--font-cormorant), "Helvetica Neue", sans-serif;
   --font-naskh: var(--font-amiri), "Amiri", serif;
 

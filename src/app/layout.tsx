@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Amiri, IBM_Plex_Sans_Arabic, Montserrat } from "next/font/google";
+import { Amiri, Bricolage_Grotesque, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { brand } from "@/data/site";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
@@ -10,10 +10,10 @@ import { Motion } from "@/components/motion";
 import { Intro, introScript } from "@/components/intro";
 import "./globals.css";
 
-// Clean geometric pairing from the approved design: Montserrat for Latin, IBM Plex Sans Arabic for Arabic.
 const sans = IBM_Plex_Sans_Arabic({ subsets: ["arabic", "latin"], weight: ["300", "400", "500", "600", "700"], variable: "--font-text", display: "swap" });
 const naskh = Amiri({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-amiri", display: "swap" });
-const latin = Montserrat({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"], style: ["normal", "italic"], variable: "--font-cormorant", display: "swap" });
+// Latin face from the reference: Bricolage Grotesque, with its width (stretch) and optical-size axes
+const latin = Bricolage_Grotesque({ subsets: ["latin"], axes: ["wdth", "opsz"], variable: "--font-cormorant", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://misk-aladly.vercel.app"),

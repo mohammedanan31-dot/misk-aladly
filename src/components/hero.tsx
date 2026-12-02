@@ -88,7 +88,7 @@ export function Hero() {
 
           {/* name + line */}
           <div data-depth="-6" className="hero-depth order-1 text-center lg:absolute lg:left-[8%] lg:top-[39%] lg:max-w-[44%] lg:text-left">
-            <h1 key={p.slug} className="hero-title font-latin text-[11vw] uppercase leading-[0.95] tracking-[0.01em] text-white sm:text-7xl lg:text-[clamp(2.2rem,4.2cqw,4.4rem)]" aria-live="polite">
+            <h1 key={p.slug} className="hero-title font-latin text-[11vw] uppercase leading-[0.95] tracking-[0.01em] text-white sm:text-7xl lg:text-[clamp(2.4rem,4.9cqw,5rem)]" aria-live="polite">
               {/* bold, one colour */}
               {p.nameParts.map((part, w) => {
                 const offset = p.nameParts.slice(0, w).join("").length;
@@ -106,7 +106,7 @@ export function Hero() {
             <div key={`t-${p.slug}`} className="fade-swap mt-5 flex items-start justify-center gap-5 lg:justify-start" style={{ animationDelay: "0.25s" }}>
               <span className="mt-3 hidden h-px w-20 shrink-0 bg-gradient-to-r from-white/30 to-[#ff5a3c] sm:block" />
               <div>
-                <p className="font-latin text-lg font-light italic leading-snug text-white/95 sm:text-2xl lg:max-w-[17rem]">{p.en}</p>
+                <p className="font-latin text-lg font-light leading-snug text-white/95 sm:text-2xl lg:max-w-[17rem]">{p.en}</p>
                 <p className="mt-2 font-naskh text-xl text-coral sm:text-2xl" dir="rtl">
                   {p.short}
                 </p>
