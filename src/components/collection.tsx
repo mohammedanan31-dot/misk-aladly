@@ -84,7 +84,7 @@ export function Collection() {
                       </div>
                       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                         <AddToBag slug={p.slug} className="sm:flex-1 lg:flex-none" />
-                        <Link href={`/perfume/${p.slug}`} className="btn-ghost magnetic sm:flex-1 lg:flex-none">
+                        <Link href={`/perfume/${p.slug}`} className="btn-ghost btn-arrow magnetic sm:flex-1 lg:flex-none">
                           اكتشف العطر
                         </Link>
                       </div>

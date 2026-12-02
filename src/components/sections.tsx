@@ -185,7 +185,7 @@ export function Packaging() {
               </li>
             ))}
           </ul>
-          <Link href="#collection" className="btn-primary magnetic mt-10">
+          <Link href="#collection" className="btn-primary btn-arrow magnetic mt-10">
             اختر هديتك
           </Link>
         </div>

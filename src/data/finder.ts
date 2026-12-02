@@ -11,7 +11,7 @@ export type Question = { id: string; title: string; options: Option[] };
 export const questions: Question[] = [
   {
     id: "category",
-    title: "لمن تبحث عن العطر؟",
+    title: "ما العطر الذي تبحث عنه؟",
     options: [
       { label: "عطر نسائي", score: { "velvet-kiss": 4, adrenaline: 4 } },
       { label: "عطر رجالي", score: { majestic: 4, icon: 4 } },

@@ -185,19 +185,16 @@ body::before {
     padding: 0.75rem 1.9rem;
     font-size: 1.02rem;
     font-weight: 500;
-    border-radius: 0.8rem;
+    border-radius: 999px;
     isolation: isolate;
     overflow: hidden;
     transition: color 0.5s var(--ease-silk), background-color 0.5s var(--ease-silk), border-color 0.5s var(--ease-silk), transform 0.5s var(--ease-silk), box-shadow 0.5s var(--ease-silk);
   }
   .btn-primary {
     color: #fff;
-    background: linear-gradient(180deg, #ff2a2f 0%, #e3141c 55%, #c40e15 100%);
-    border: 1px solid rgba(255, 120, 110, 0.55);
-    box-shadow:
-      0 0 0 1px rgba(255, 40, 40, 0.15),
-      0 12px 34px -8px rgba(240, 20, 25, 0.75),
-      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    background: linear-gradient(180deg, #a8141c 0%, #8a0d14 100%);
+    border: 1px solid rgba(255, 130, 115, 0.28);
+    box-shadow: 0 12px 26px -14px rgba(170, 12, 18, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.14);
   }
   .btn-primary::after {
     content: "";
@@ -212,23 +209,37 @@ body::before {
     transition: translate 1s var(--ease-silk);
   }
   .btn-primary:hover {
-    box-shadow:
-      0 0 0 1px rgba(255, 60, 60, 0.3),
-      0 16px 44px -6px rgba(255, 30, 30, 0.95),
-      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    background: linear-gradient(180deg, #bd1820 0%, #970f16 100%);
+    box-shadow: 0 16px 32px -14px rgba(200, 16, 24, 1), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   }
   .btn-ghost {
-    color: #fff;
-    border: 1px solid rgba(255, 70, 60, 0.6);
-    background: rgba(60, 4, 4, 0.35);
+    color: #f3dfc2;
+    border: 1px solid rgba(240, 214, 176, 0.7);
+    background: transparent;
   }
   .btn-ghost:hover {
-    border-color: #ff3b35;
-    background: rgba(227, 20, 28, 0.22);
-    box-shadow: 0 0 24px -4px rgba(255, 40, 40, 0.6);
+    color: #fff;
+    border-color: #f3dfc2;
+    background: rgba(240, 214, 176, 0.1);
   }
   .btn-ghost-dark {
-    color: #fff;
+    color: #f3dfc2;
+  }
+  /* trailing arrow, as on the reference buttons (points forward in RTL) */
+  .btn-arrow::after {
+    content: "↖";
+    position: static;
+    inset: auto;
+    z-index: auto;
+    background: none;
+    translate: none;
+    font-size: 1.05em;
+    line-height: 1;
+    transition: transform 0.5s var(--ease-silk);
+  }
+  .btn-arrow:hover::after {
+    translate: none;
+    transform: translate(-2px, -2px);
   }
   .btn-primary:active,
   .btn-ghost:active {

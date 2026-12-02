@@ -90,7 +90,7 @@ export function FragranceFinder() {
                   <p className="mt-4"><Price value={result.perfume.price} className="text-3xl" /></p>
                   <div className="mt-6 flex flex-wrap gap-3">
                     <AddToBag slug={result.perfume.slug} />
-                    <Link href={`/perfume/${result.perfume.slug}`} className="btn-ghost btn-ghost-dark">
+                    <Link href={`/perfume/${result.perfume.slug}`} className="btn-ghost btn-arrow">
                       اكتشف العطر
                     </Link>
                   </div>

@@ -1,6 +1,7 @@
 import { Hero } from "@/components/hero";
 import { Collection } from "@/components/collection";
 import { FragranceFinder } from "@/components/finder";
+import { DesignRing } from "@/components/design-ring";
 import { Experience, Faq, FinalCta, Loyalty, NamesRail, Packaging, Peacock, Reviews, Story } from "@/components/sections";
 import { brand, contact, perfumes } from "@/data/site";
 
@@ -33,6 +34,7 @@ export default function Home() {
       <NamesRail />
       <Collection />
       <FragranceFinder />
+      <DesignRing />
       <Experience />
       <Story />
       <Peacock />
