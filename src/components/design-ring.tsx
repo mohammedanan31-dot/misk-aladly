@@ -7,6 +7,9 @@ import { Words } from "./words";
 type Design = { src: string; label: string; alt: string };
 
 const DESIGNS: Design[] = [
+  { src: "/designs/ribbon.webp", label: "Misk Aladly", alt: "قارورة مسك العدلي ملفوفة بشريطة حمراء" },
+  { src: "/designs/your-choice.webp", label: "Velvet Kiss", alt: "تصميم Velvet Kiss — اختيارك المناسب" },
+  { src: "/designs/adrenaline-notes.webp", label: "Adrenaline", alt: "تصميم Adrenaline — مسك خالص ونعومة الباودر" },
   { src: "/designs/icon-last-touch.webp", label: "Icon", alt: "تصميم Icon — آخر لمسة قبل ما تخرج" },
   { src: "/designs/velvet-caramel.webp", label: "Velvet Kiss", alt: "تصميم Velvet Kiss — كراميل ناعم وفانيلا دافية" },
   { src: "/designs/majestic-presence.webp", label: "Majestic", alt: "تصميم Majestic — هيبة تسبق حضورك" },
