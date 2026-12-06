@@ -196,7 +196,7 @@ export default async function PerfumePage({ params }: Props) {
                     <p className="font-latin text-2xl font-bold uppercase tracking-[0.06em] text-white" dir="ltr">
                       {o.name}
                     </p>
-                    <Price value={o.price} className="text-xl" />
+                    <Price value={o.price} was={o.compareAt} className="text-xl" />
                   </div>
                   <p className="mt-1 font-medium text-coral">{kashida(o.tagline)}</p>
                 </Link>

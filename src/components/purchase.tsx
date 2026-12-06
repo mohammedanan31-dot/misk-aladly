@@ -29,7 +29,7 @@ export function Purchase({ perfume }: { perfume: Perfume }) {
         <div className="flex items-end justify-between gap-4">
           <div>
             <p className="text-sm text-coral">السعر · <span className="text-rose">{perfume.size} مل</span></p>
-            <p className="mt-1"><Price value={perfume.price} className="text-4xl sm:text-5xl" /></p>
+            <p className="mt-1"><Price value={perfume.price} was={perfume.compareAt} badge className="text-4xl sm:text-5xl" /></p>
           </div>
           <Qty value={qty} onChange={(q) => setQty(Math.max(1, q))} label={perfume.name} />
         </div>
@@ -61,7 +61,7 @@ export function Purchase({ perfume }: { perfume: Perfume }) {
             <p className="truncate font-latin text-base font-bold uppercase tracking-[0.08em] text-white" dir="ltr" style={{ textAlign: "right" }}>
               {perfume.name}
             </p>
-            <Price value={perfume.price} className="text-lg" />
+            <Price value={perfume.price} was={perfume.compareAt} className="text-lg" />
           </div>
           <AddToBag slug={perfume.slug} label="أضف للحقيبة" className="!min-h-12 !px-5" />
         </div>

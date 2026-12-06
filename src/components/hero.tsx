@@ -121,7 +121,7 @@ export function Hero() {
                 Details
               </Link>
               <p className="mt-2">
-                <Price value={p.price} className="text-4xl sm:text-[2.8rem]" />
+                <Price value={p.price} was={p.compareAt} badge className="text-4xl sm:text-[2.8rem]" />
               </p>
               <p className="mt-2 font-latin text-lg">
                 <span className="font-semibold text-white">{p.size}</span> <span className="font-light text-rose">ml</span>

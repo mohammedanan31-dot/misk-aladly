@@ -10,6 +10,7 @@ import {
   genderLabel,
   getPerfume,
   points,
+  sale,
   shipping,
   whatsappLink,
   type BagLine,
@@ -258,7 +259,7 @@ function BagDrawer() {
                         </div>
                         <div className="mt-auto flex items-center justify-between pt-3">
                           <Qty value={l.qty} onChange={(q) => setQty(p.slug, q)} label={p.name} />
-                          <Price value={p.price * l.qty} className="text-lg" />
+                          <Price value={p.price * l.qty} was={p.compareAt ? p.compareAt * l.qty : undefined} className="text-lg" />
                         </div>
                       </div>
                     </li>
@@ -282,8 +283,14 @@ function BagDrawer() {
               <dl className="space-y-2 text-sm">
                 <div className="flex justify-between">
                   <dt className="text-champagne/60">المجموع ({t.count} عبوة)</dt>
-                  <dd><Price value={t.subtotal} className="text-2xl" /></dd>
+                  <dd><Price value={t.subtotal} was={t.saved > 0 ? t.original : undefined} className="text-2xl" /></dd>
                 </div>
+                {t.saved > 0 && (
+                  <div className="flex justify-between">
+                    <dt className="text-champagne/60">وفّرت ({sale.label})</dt>
+                    <dd className="font-bold text-[#ff6a55]">−{t.saved.toLocaleString("en-US")} جنيه</dd>
+                  </div>
+                )}
                 <div className="flex justify-between">
                   <dt className="text-champagne/60">نقاط مسك العدلي</dt>
                   <dd className="font-bold text-coral">+{t.points} نقطة</dd>

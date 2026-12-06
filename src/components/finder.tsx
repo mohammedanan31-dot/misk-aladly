@@ -87,7 +87,7 @@ export function FragranceFinder() {
                   )}
                   {result.reasons.length === 0 && <p className="mt-5 leading-8 text-ink/75">{result.perfume.description}</p>}
                   <p className="mt-4 text-sm"><span className="text-coral">النوتات:</span> <span className="text-rose">{result.perfume.notes.join(" · ")}</span></p>
-                  <p className="mt-4"><Price value={result.perfume.price} className="text-3xl" /></p>
+                  <p className="mt-4"><Price value={result.perfume.price} was={result.perfume.compareAt} badge className="text-3xl" /></p>
                   <div className="mt-6 flex flex-wrap gap-3">
                     <AddToBag slug={result.perfume.slug} />
                     <Link href={`/perfume/${result.perfume.slug}`} className="btn-ghost btn-arrow">

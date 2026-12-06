@@ -17,6 +17,9 @@ export const contact = {
   email: "info@miskaladly.com",
 };
 
+/** العرض الحالي: يظهر في الشريط والشارات. احذف compareAt من العطور لإنهاء الخصم. */
+export const sale = { percent: 20, label: "خصم 20%", line: "خصم 20% على جميع العطور" };
+
 export const shipping = {
   freeOver: 2000,
   days: "3–5 أيام عمل",
@@ -41,7 +44,10 @@ export type Perfume = {
   description: string;
   occasion: string;
   size: number;
+  /** السعر الحالي الذي يدفعه العميل */
   price: number;
+  /** السعر الأصلي قبل الخصم — يُعرض مشطوبًا عند وجوده */
+  compareAt?: number;
   image: string;
   /** لون الضوء والأجواء خلف القارورة */
   light: string;
@@ -78,7 +84,8 @@ export const perfumes: Perfume[] = [
       "مزيج فاخر من الفانيلا مع رذاذ العسل ولمسات الكراميل، ليمنحك رائحة حلوة وجذابة تدوم طويلًا.",
     occasion: "لمن يفضّل الروائح الحلوة والجذابة",
     size: 100,
-    price: 1200,
+    price: 959,
+    compareAt: 1200,
     image: "/perfumes/velvet-kiss.webp",
     mood: "حلو · دافئ · جذّاب",
     light: "#E7B98A",
@@ -100,7 +107,8 @@ export const perfumes: Perfume[] = [
     description: "مزيج ناعم من الباودر مع المسك الخالص، برائحة نظيفة وأنيقة تناسب جميع الأوقات.",
     occasion: "لكل الأوقات، من الصباح إلى المساء",
     size: 100,
-    price: 900,
+    price: 719,
+    compareAt: 900,
     image: "/perfumes/adrenaline.webp",
     mood: "ناعم · نظيف · أنيق",
     light: "#f3e5cc",
@@ -122,7 +130,8 @@ export const perfumes: Perfume[] = [
     description: "تركيبة مستوردة تجمع بين نفحات الفانيلا والعنبر ولمسات عطرية حارة. ثبات وفوحان يلفتان الانتباه.",
     occasion: "للمساء والأجواء الباردة",
     size: 100,
-    price: 1000,
+    price: 799,
+    compareAt: 1000,
     image: "/perfumes/majestic.webp",
     mood: "فخم · دافئ · غامض",
     light: "#D9A35B",
@@ -145,7 +154,8 @@ export const perfumes: Perfume[] = [
       "تركيبة مستوردة بلمسات منعشة وأنيقة، تمتزج فيها الحمضيات المنعشة مع زهر البرتقال والفانيلا الخفيفة، لتمنحك رائحة مميزة وكلاسيكية تدوم لساعات طويلة.",
     occasion: "للاستخدام اليومي وجميع المناسبات",
     size: 100,
-    price: 900,
+    price: 719,
+    compareAt: 900,
     image: "/perfumes/icon.webp",
     mood: "منعش · مشرق · كلاسيكي",
     light: "#F0C98E",
@@ -164,7 +174,7 @@ export type Review = { name: string; text: string; perfume?: string; city?: stri
 export const reviews: Review[] = [];
 
 export const faqs = [
-  { q: "ما حجم العبوة وسعرها؟", a: "كل عطر بحجم 100 مل. الأسعار من 900 إلى 1,200 جنيه حسب العطر." },
+  { q: "ما حجم العبوة وسعرها؟", a: "كل عطر بحجم 100 مل. الأسعار الآن بعد خصم 20% من 719 إلى 959 جنيه حسب العطر (بدلًا من 900 إلى 1,200 جنيه)." },
   { q: "كيف أطلب؟", a: "اختر عطرك والكمية واضغط «اطلب عبر واتساب»، تصلنا رسالة بطلبك ونتواصل معك لتأكيد العنوان." },
   { q: "كم يستغرق الشحن؟", a: `الشحن لجميع المحافظات خلال ${shipping.days}.` },
   { q: "متى يكون الشحن مجانيًا؟", a: `الشحن مجاني للطلبات فوق ${shipping.freeOver.toLocaleString("en-US")} جنيه.` },
@@ -190,7 +200,9 @@ export function orderMessage(p: Perfume, qty: number) {
     `أرغب بطلب: ${p.name} (${genderLabel[p.gender]})`,
     `الكمية: ${qty}`,
     `الحجم: ${p.size} مل`,
-    `السعر: ${formatPrice(p.price * qty)}`,
+    p.compareAt
+      ? `السعر: ${formatPrice(p.price * qty)} بعد ${sale.label} (بدلًا من ${formatPrice(p.compareAt * qty)})`
+      : `السعر: ${formatPrice(p.price * qty)}`,
   ].join("\n");
 }
 
@@ -206,13 +218,15 @@ export type Customer = { name: string; phone: string; city: string; address: str
 export function bagTotals(lines: BagLine[]) {
   let count = 0;
   let subtotal = 0;
+  let original = 0;
   for (const l of lines) {
     const p = getPerfume(l.slug);
     if (!p) continue;
     count += l.qty;
     subtotal += p.price * l.qty;
+    original += (p.compareAt ?? p.price) * l.qty;
   }
-  return { count, subtotal, points: count * points.perBottle, freeShipping: subtotal >= shipping.freeOver };
+  return { count, subtotal, original, saved: original - subtotal, points: count * points.perBottle, freeShipping: subtotal >= shipping.freeOver };
 }
 
 /** A structured WhatsApp order: items, quantities, unit and line prices, total, points, delivery details. */
@@ -221,7 +235,7 @@ export function bagMessage(lines: BagLine[], c: Customer) {
   const items = lines
     .map((l) => ({ l, p: getPerfume(l.slug) }))
     .filter((x): x is { l: BagLine; p: Perfume } => Boolean(x.p))
-    .map(({ l, p }, i) => `${i + 1}. ${p.name} (${genderLabel[p.gender]}، ${p.size} مل)\n   ${l.qty} × ${formatPrice(p.price)} = ${formatPrice(p.price * l.qty)}`);
+    .map(({ l, p }, i) => `${i + 1}. ${p.name} (${genderLabel[p.gender]}، ${p.size} مل)\n   ${l.qty} × ${formatPrice(p.price)}${p.compareAt ? ` (بدلًا من ${formatPrice(p.compareAt)})` : ""} = ${formatPrice(p.price * l.qty)}`);
   const who = [
     c.name && `الاسم: ${c.name}`,
     c.phone && `الهاتف: ${c.phone}`,
@@ -232,6 +246,7 @@ export function bagMessage(lines: BagLine[], c: Customer) {
   const summary = [
     `عدد العبوات: ${t.count}`,
     `الإجمالي: ${formatPrice(t.subtotal)}`,
+    t.saved > 0 ? `وفّرت: ${formatPrice(t.saved)} (${sale.label})` : null,
     t.freeShipping ? `الشحن: مجاني (الطلب فوق ${formatPrice(shipping.freeOver)})` : null,
     `نقاط مسك العدلي المستحقة: ${t.points} نقطة`,
   ].filter(Boolean);

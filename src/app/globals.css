@@ -1013,3 +1013,36 @@ body::before {
     .logo-shine::after, .drift img, .sheen::before { animation: none; }
   }
 }
+
+@layer components {
+  /* ==========================================================================
+     Sale
+     ========================================================================== */
+  .price-old {
+    font-family: var(--font-latin);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: rgba(255, 244, 236, 0.55);
+    text-decoration-line: line-through;
+    text-decoration-color: #ff3b35;
+    text-decoration-thickness: 2px;
+    white-space: nowrap;
+  }
+  .sale-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    font-family: var(--font-latin);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #fff;
+    background: linear-gradient(180deg, #e3141c, #a80c12);
+    box-shadow: 0 6px 16px -8px rgba(227, 20, 28, 0.9);
+    white-space: nowrap;
+  }
+  .sale-rail {
+    background: linear-gradient(90deg, #8a0d14, #c0161e 50%, #8a0d14);
+  }
+}

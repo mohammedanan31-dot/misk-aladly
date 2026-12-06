@@ -5,6 +5,7 @@ import { kashida } from "@/lib/kashida";
 import { Price } from "./price";
 import { AddToBag } from "./bag";
 import { Words } from "./words";
+import { SaleBadge } from "./price";
 import { ShowcaseTrack } from "./showcase-track";
 
 /**
@@ -47,6 +48,7 @@ export function Collection() {
                     <div className="mask-reveal relative aspect-[4/5] overflow-hidden lg:rounded-[1.5rem]">
                       <Image src={p.photo} alt={`${p.name} — مسك العدلي`} fill sizes="(min-width:1024px) 42vw, (min-width:640px) 60vw, 86vw" className="object-cover" />
                       <span className="absolute start-4 top-4 rounded-full border border-white/25 bg-night/55 px-3 py-1 text-sm text-rose backdrop-blur-md">{genderLabel[p.gender]}</span>
+                      {p.compareAt && <SaleBadge className="absolute end-4 top-4 text-sm" />}
                     </div>
                     </div>
                   </Link>
@@ -79,7 +81,7 @@ export function Collection() {
                       <div className="mt-7 flex flex-wrap items-end justify-between gap-4">
                         <p>
                           <span className="block text-sm text-rose/80">{p.size} مل</span>
-                          <Price value={p.price} className="text-3xl sm:text-[2.6rem]" />
+                          <Price value={p.price} was={p.compareAt} badge className="text-3xl sm:text-[2.6rem]" />
                         </p>
                       </div>
                       <div className="mt-6 flex flex-col gap-3 sm:flex-row">

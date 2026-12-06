@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { contact, faqs, perfumes, points, reviews, shipping, whatsappLink } from "@/data/site";
+import { contact, faqs, perfumes, points, reviews, sale, shipping, whatsappLink } from "@/data/site";
 import { WhatsAppIcon } from "./icons";
 import { LoyaltyProgress } from "./loyalty-progress";
 import { Words } from "./words";
@@ -8,15 +8,25 @@ import { ShiningLogo } from "./peacock";
 
 /* ---------- Names rail ---------- */
 export function NamesRail() {
-  const words = [...perfumes.map((p) => p.name), "Misk Aladly"];
+  // the sale line leads, then the four names
+  const words = [sale.line, ...perfumes.map((p) => p.name)];
   return (
-    <div className="names-rail relative overflow-hidden border-y border-gold/12 bg-espresso py-5" aria-hidden="true">
-      <div className="marquee-track flex w-max items-center whitespace-nowrap font-latin text-[13px] uppercase tracking-[0.55em] text-gold-soft/70 sm:text-[15px]" dir="ltr">
+    <div className="sale-rail relative overflow-hidden border-y border-[rgba(255,150,130,0.35)] py-4" role="note" aria-label={sale.line}>
+      <div className="marquee-track flex w-max items-center whitespace-nowrap text-[15px] text-white sm:text-[17px]" dir="ltr" aria-hidden="true">
         {Array.from({ length: 4 }).flatMap((_, k) =>
           words.map((n, i) => (
             <span key={`${k}-${i}`} className="flex items-center">
-              <span className={n === "Misk Aladly" ? "text-gold" : ""}>{n}</span>
-              <span className="mx-10 inline-block size-[5px] rotate-45 bg-gold/55 sm:mx-16" />
+              {i === 0 ? (
+                <span className="flex items-center gap-3 font-bold" dir="rtl">
+                  <span className="rounded-full bg-white px-2.5 py-0.5 font-latin text-[13px] font-extrabold text-[#a80c12]" dir="ltr">
+                    -{sale.percent}%
+                  </span>
+                  {sale.line}
+                </span>
+              ) : (
+                <span className="font-latin font-semibold uppercase tracking-[0.3em] text-white/85">{n}</span>
+              )}
+              <span className="mx-8 inline-block size-[5px] rotate-45 bg-white/70 sm:mx-12" />
             </span>
           )),
         )}
